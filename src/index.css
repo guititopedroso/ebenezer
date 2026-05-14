@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@theme {
+  --color-dark-950: #050505;
+  --color-dark-900: #0a0a0a;
+  --color-dark-800: #121212;
+  --color-dark-700: #1a1a1a;
+  --color-gold-400: #e5c100;
+  --color-gold-500: #d4af37;
+  --color-gold-600: #b8860b;
+  --color-neon-blue: #00f2ff;
+  
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-heading: "Outfit", sans-serif;
+
+  @keyframes gradient-x {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  @keyframes floating {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-dark-950 text-gray-200 antialiased selection:bg-gold-500/30 selection:text-white;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-dark-950;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-white/10 rounded-full hover:bg-gold-500/50 transition-colors;
+  }
+}
+
+@layer components {
+  .text-gradient {
+    @apply bg-linear-to-r from-gold-600 via-gold-400 to-gold-600 bg-clip-text text-transparent bg-size-[200%_auto] animate-[gradient-x_15s_ease_infinite];
+  }
+
+  .glass {
+    @apply bg-white/3 backdrop-blur-xl border border-white/10;
+  }
+
+  .glass-card {
+    @apply glass hover:bg-white/5 hover:border-white/20 transition-all duration-500;
+  }
+
+  .btn-premium {
+    @apply relative overflow-hidden px-8 py-4 rounded-lg font-bold transition-all duration-500 transform hover:-translate-y-1 active:scale-95;
+  }
+
+  .glow-gold {
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
+  }
+  
+  .hover\:glow-gold:hover {
+    box-shadow: 0 0 40px rgba(212, 175, 55, 0.4);
+  }
+
+  .floating {
+    animation: floating 6s ease-in-out infinite;
+  }
+}
+
+/* Background Noise Overlay */
+.noise {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  content: "";
+  opacity: 0.03;
+  z-index: 9999;
+  pointer-events: none;
+  background-image: url("https://grainy-gradients.vercel.app/noise.svg");
+}
+
+@keyframes smoke {
+  0% { transform: scale(1) translate(0, 0); opacity: 0.1; }
+  33% { transform: scale(1.5) translate(50px, -50px); opacity: 0.3; }
+  66% { transform: scale(1.2) translate(-50px, 20px); opacity: 0.2; }
+  100% { transform: scale(1) translate(0, 0); opacity: 0.1; }
+}
+
+.animate-smoke {
+  animation: smoke 20s linear infinite;
+}
+
+.smoke-container {
+  mask-image: radial-gradient(circle at center, black, transparent 80%);
+}
