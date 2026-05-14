@@ -43,32 +43,34 @@
   }
 }
 
-@layer components {
-  .text-gradient {
+@layer utilities {
+  @utility text-gradient {
     @apply bg-linear-to-r from-gold-600 via-gold-400 to-gold-600 bg-clip-text text-transparent bg-size-[200%_auto] animate-[gradient-x_15s_ease_infinite];
   }
 
-  .glass {
-    @apply bg-white/3 backdrop-blur-xl border border-white/10;
+  @utility glass {
+    @apply bg-white/10 backdrop-blur-xl border border-white/10;
   }
 
-  .glass-card {
-    @apply glass hover:bg-white/5 hover:border-white/20 transition-all duration-500;
+  @utility glass-card {
+    @apply glass hover:bg-white/20 hover:border-white/30 transition-all duration-500;
   }
 
-  .btn-premium {
+  @utility btn-premium {
     @apply relative overflow-hidden px-8 py-4 rounded-lg font-bold transition-all duration-500 transform hover:-translate-y-1 active:scale-95;
   }
 
-  .glow-gold {
+  @utility glow-gold {
     box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
   }
   
-  .hover\:glow-gold:hover {
-    box-shadow: 0 0 40px rgba(212, 175, 55, 0.4);
+  @utility hover-glow-gold {
+    &:hover {
+      box-shadow: 0 0 40px rgba(212, 175, 55, 0.4);
+    }
   }
 
-  .floating {
+  @utility floating {
     animation: floating 6s ease-in-out infinite;
   }
 }
