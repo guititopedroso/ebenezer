@@ -16,14 +16,35 @@ export default function Pricing() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    // Try to fetch from Firestore, but don't hang if it fails
     const q = query(collection(db, 'services'), orderBy('createdAt', 'asc'));
-    const unsubscribe = onSnapshot(q, (snapshot) => {
-      const fetched = [];
-      snapshot.forEach(doc => fetched.push({ id: doc.id, ...doc.data() }));
-      setServices(fetched);
+    
+    // Safety timeout to hide spinner even if Firebase hangs
+    const timeout = setTimeout(() => {
       setLoading(false);
-    });
-    return unsubscribe;
+    }, 2000);
+
+    const unsubscribe = onSnapshot(q, 
+      (snapshot) => {
+        if (!snapshot.empty) {
+          const fetched = [];
+          snapshot.forEach(doc => fetched.push({ id: doc.id, ...doc.data() }));
+          setServices(fetched);
+        }
+        setLoading(false);
+        clearTimeout(timeout);
+      },
+      (error) => {
+        console.warn("Firestore error (using defaults):", error.message);
+        setLoading(false);
+        clearTimeout(timeout);
+      }
+    );
+
+    return () => {
+      unsubscribe();
+      clearTimeout(timeout);
+    };
   }, []);
 
   if (loading) {
@@ -69,7 +90,7 @@ export default function Pricing() {
               </tr>
             </thead>
             <tbody className="divide-y divide-white/5">
-              {services.length > 0 ? services.map((svc) => (
+              {services.map((svc) => (
                 <tr key={svc.id} className="hover:bg-white/5 transition-colors">
                   <td className="py-4 px-6 font-medium text-white">{svc.name}</td>
                   <td className="py-4 px-6 text-center text-gray-400">
@@ -87,11 +108,7 @@ export default function Pricing() {
                     </Link>
                   </td>
                 </tr>
-              )) : (
-                <tr>
-                  <td colSpan="4" className="py-10 text-center text-gray-500">Nenhum serviço disponível no momento.</td>
-                </tr>
-              )}
+              ))}
             </tbody>
           </table>
         </motion.div>
