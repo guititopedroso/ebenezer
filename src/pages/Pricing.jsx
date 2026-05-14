@@ -6,7 +6,13 @@ import { db } from '../lib/firebase';
 import { collection, query, orderBy, onSnapshot } from 'firebase/firestore';
 
 export default function Pricing() {
-  const [services, setServices] = useState([]);
+  const [services, setServices] = useState([
+    { id: 'f-1', name: 'Corte', price: '12 €', duration: '30 min' },
+    { id: 'f-2', name: 'Barba', price: '10 €', duration: '20 min' },
+    { id: 'f-3', name: 'Sobrancelha', price: '5 €', duration: '15 min' },
+    { id: 'f-4', name: 'Corte + Barba', price: '18 €', duration: '50 min' },
+    { id: 'f-5', name: 'Corte + Barba + Sobrancelha', price: '22 €', duration: '60 min' },
+  ]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
